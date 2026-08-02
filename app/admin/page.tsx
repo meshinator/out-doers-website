@@ -193,7 +193,7 @@ export default function AdminPage() {
                   <input type="text" className={inputClass} placeholder="Image URL or upload below" value={formData[field.key] || ""} onChange={(e) => setFormData({...formData, [field.key]: e.target.value})} />
                   <label className="flex items-center gap-2 cursor-pointer bg-zinc-700 hover:bg-zinc-600 p-2 rounded text-sm justify-center transition-colors">
                     <Upload className="h-4 w-4" /> Upload from Local Machine
-                    <input type="file" accept={field.accept} className="hidden" onChange={(e) => handleFileUpload(e, field.key, field.accept.split(","))} />
+                    <input type="file" accept={field.accept} className="hidden" onChange={(e) => handleFileUpload(e, field.key, field.accept?.split(",") ?? [])} />
                   </label>
                 </div>
               ) : (
