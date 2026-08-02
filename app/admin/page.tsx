@@ -170,7 +170,7 @@ export default function AdminPage() {
         { key: "name", label: "Brand Name", type: "text" },
         { key: "image_url", label: "Logo (SVG/PNG)", type: "image", accept: "image/svg+xml,image/png" }
       ]
-    }[activeTab];
+    }[activeTab] ?? [];
 
     return (
       <div className="bg-zinc-900 p-6 rounded-xl border border-zinc-800 mb-8">
