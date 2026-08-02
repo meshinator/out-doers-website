@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { Typewriter } from "@/components/ui/typewriter";
 import { supabase } from "@/lib/supabase";
@@ -28,6 +28,19 @@ const OutDoersHero = () => {
     fetchData();
   }, []);
 
+  const fadeUpVariants: Variants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: (i: number) => ({
+      opacity: 1,
+      y: 0,
+      transition: {
+        delay: i * 0.2 + 0.5,
+        duration: 0.8,
+        ease: [0.16, 1, 0.3, 1],
+      },
+    }),
+  };
+
   return (
     <section className="h-screen w-full">
       <div className="relative h-full w-full overflow-hidden">
@@ -51,9 +64,10 @@ const OutDoersHero = () => {
 
         <div className="absolute bottom-0 left-0 right-0 z-10 flex items-end justify-center p-6 md:p-16">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            custom={2}
+            variants={fadeUpVariants}
+            initial="hidden"
+            animate="visible"
             className="max-w-4xl text-center"
           >
             <div className="text-xl sm:text-2xl md:text-4xl font-bold leading-snug text-orange-400 [text-shadow:_0_2px_10px_rgb(0_0_0_/_0.8)]">
