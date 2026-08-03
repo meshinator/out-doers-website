@@ -46,7 +46,8 @@ const spanVariants = {
   exit: { width: 0, opacity: 0 },
 };
 
-const transition = { delay: 0.1, type: "spring", bounce: 0, duration: 0.6 };
+// Added 'as const' to fix the Framer Motion TypeScript transition error
+const transition = { delay: 0.1, type: "spring", bounce: 0, duration: 0.6 } as const;
 
 export function ExpandableTabs({
   tabs,
@@ -55,9 +56,10 @@ export function ExpandableTabs({
   onChange,
 }: ExpandableTabsProps) {
   const [selected, setSelected] = React.useState<number | null>(null);
-  const outsideClickRef = React.useRef(null);
+  // Fixed ref typing
+  const outsideClickRef = React.useRef<HTMLDivElement>(null);
 
-  useOnClickOutside(outsideClickRef, () => {
+    useOnClickOutside(outsideClickRef as React.RefObject<HTMLDivElement>, () => {
     setSelected(null);
     onChange?.(null);
   });
